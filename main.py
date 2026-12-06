@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Write the entry text to entry.txt (revised version).
+"""Write the single-line entry text to entry.txt.
 
-Revision pass: the ATM queue now hits a number, rent is due in cash
-only, and the teller's line is a whispered direct quote about an eaten
-paycheck, so the single line carries scene, figure, spoken voice and
-jobs/credit economics inside the 140-character gate.
+The line packs a dated scene (March 2027, a 400-person ATM queue),
+cash-only rent, and a teller's whispered quote about an eaten paycheck
+into one line that must stay within the 140-character gate.
 """
 import os
 from pathlib import Path
 
+# The entry is built as one literal body plus a single trailing newline:
+# date + queue figure + cash-only rent + whispered quote, in that order,
+# so the output file is exactly the body (133 chars) + "\n" = 134 bytes.
 TEXT_BODY = "By March 2027 the ATM queue hits 400 people, rent is due in cash only, and the teller whispers: 'The system ate your paycheck again.'"
 TEXT = TEXT_BODY + "\n"
 MAX_CHARS = 140
